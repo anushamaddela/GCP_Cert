@@ -1,0 +1,195 @@
+Module 1 – Google Cloud Fundamentals
+Chapter 1: What is Google Cloud Platform (GCP)?
+Learning Objectives
+
+By the end of this chapter, you will understand:
+
+What GCP is
+Why companies use GCP
+GCP's global infrastructure
+The major services available
+How GCP compares to AWS and Azure
+1. What is GCP?
+
+Google Cloud Platform (GCP) is Google's public cloud platform.
+
+It allows you to:
+
+Create Virtual Machines
+Store data
+Run Kubernetes clusters
+Build CI/CD pipelines
+Host websites
+Train AI/ML models
+Monitor applications
+Build serverless applications
+
+Instead of buying physical servers, you rent Google's infrastructure.
+
+2. Why Do Companies Use GCP?
+
+Companies choose GCP because of:
+
+High performance
+Global network
+Strong Kubernetes support (Google created Kubernetes)
+Big Data and AI services
+Pay-as-you-go pricing
+High availability
+
+Examples of companies using GCP include Spotify, Snap, and many startups as well as enterprises.
+
+3. GCP Global Infrastructure
+
+Google has data centers around the world.
+
+Hierarchy
+Google Cloud
+     │
+ Region
+     │
+ Zone
+     │
+ VM
+
+Example:
+
+asia-south1
+      │
+ ├── asia-south1-a
+ ├── asia-south1-b
+ └── asia-south1-c
+
+Region
+
+Geographic location (e.g., Mumbai, Singapore, London)
+
+Zone
+
+One or more data centers within a region
+
+A region contains multiple independent zones for higher availability.
+
+4. Example
+
+Suppose you deploy:
+
+Application Server
+Database Server
+Redis Server
+
+You can place them in:
+
+Region: asia-south1 (Mumbai)
+
+Zone A
+  App Server
+
+Zone B
+  Database
+
+Zone C
+  Redis
+
+If one zone has an outage, services in the other zones can continue running.
+
+5. Important GCP Services
+Service	Purpose
+Compute Engine	Virtual Machines
+Cloud Storage	Object storage
+GKE	Kubernetes
+Cloud Run	Serverless containers
+Cloud Functions	Event-driven functions
+BigQuery	Data warehouse
+Cloud SQL	Managed MySQL/PostgreSQL/SQL Server
+IAM	Identity and Access Management
+VPC	Networking
+Cloud Build	CI/CD builds
+Artifact Registry	Container and package registry
+Cloud Monitoring	Metrics and alerts
+Cloud Logging	Centralized logs
+6. GCP vs AWS vs Azure
+AWS	Azure	GCP
+EC2	Virtual Machine	Compute Engine
+S3	Blob Storage	Cloud Storage
+EKS	AKS	GKE
+IAM	Azure AD / Entra ID + IAM	IAM
+CloudWatch	Azure Monitor	Cloud Monitoring
+CodeBuild	Azure Pipelines	Cloud Build
+ECR	ACR	Artifact Registry
+VPC	VNet	VPC
+7. Real DevOps Example
+
+Imagine you want to deploy a Python application.
+
+Typical flow:
+
+GitHub
+    │
+Cloud Build
+    │
+Docker Build
+    │
+Artifact Registry
+    │
+Deploy to GKE
+    │
+Cloud Monitoring
+
+This is similar to what you've done with GitHub Actions, Azure Container Registry (ACR), and AKS—just using GCP services.
+
+8. Benefits of GCP for DevOps
+Managed Kubernetes (GKE)
+Strong Terraform support
+Fast global network
+Integrated monitoring and logging
+IAM with fine-grained access control
+Cloud Build for CI/CD
+Autoscaling capabilities
+Interview Questions
+Q1. What is GCP?
+
+A public cloud platform from Google that provides infrastructure and managed services such as compute, storage, networking, databases, AI, and Kubernetes.
+
+Q2. What is a Region?
+
+A geographic location that contains one or more zones.
+
+Q3. What is a Zone?
+
+An isolated deployment area within a region where resources like VMs run.
+
+Q4. Why use multiple zones?
+
+To improve availability and fault tolerance.
+
+Q5. What is Compute Engine?
+
+Google Cloud's Infrastructure-as-a-Service (IaaS) offering for running virtual machines.
+
+Hands-on Lab (15–20 minutes)
+Create a Google Cloud account (free tier or trial).
+Sign in to the Google Cloud Console.
+Explore:
+Dashboard
+Navigation menu
+Project selector
+Billing page (do not upgrade unless you choose to)
+Locate these services:
+Compute Engine
+Cloud Storage
+IAM
+VPC Network
+GKE
+Cloud Build
+Artifact Registry
+
+Don't create any resources yet—just become familiar with where everything is.
+
+Key Takeaways
+GCP is Google's cloud platform.
+Region → Zone → Resources is the core infrastructure hierarchy.
+Compute Engine provides virtual machines.
+GKE is Google Kubernetes Engine.
+Cloud Build and Artifact Registry are central to GCP-based CI/CD.
+GCP service names differ from AWS and Azure, but many concepts are the same.
